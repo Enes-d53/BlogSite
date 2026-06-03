@@ -1,0 +1,97 @@
+@model BlogSite.Models.BlogViewModel
+@{
+    ViewData["Title"] = Model.SelectedPost?.Title ?? "Yazı Detayı";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8">
+            @if (Model.SelectedPost != null)
+            {
+                <article class="card shadow-lg" style="border: none;">
+                    @if (!string.IsNullOrEmpty(Model.SelectedPost.ImageUrl))
+                    {
+                        <img src="@Model.SelectedPost.ImageUrl" class="card-img-top" alt="@Model.SelectedPost.Title" style="height: 400px; object-fit: cover;">
+                    }
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <span class="badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                <i class="bi bi-tag me-1"></i>@(Model.SelectedPost.Category?.Name ?? "Kategori Yok")
+                            </span>
+                        </div>
+                        <h1 class="card-title fw-bold" style="font-size: 2rem; color: #1f2937;">@Model.SelectedPost.Title</h1>
+                        <div class="text-muted mb-4 d-flex align-items-center gap-3">
+                            <span><i class="bi bi-person-fill me-1"></i><strong>@Model.SelectedPost.Author</strong></span>
+                            <span><i class="bi bi-calendar3 me-1"></i>@Model.SelectedPost.CreatedDate.ToString("dd MMMM yyyy HH:mm", new System.Globalization.CultureInfo("tr-TR"))</span>
+                        </div>
+                        <div class="card-text">
+                            @Html.Raw(Model.SelectedPost.Content.Replace("\n", "<br>"))
+                        </div>
+                        <div class="mt-4">
+                            <a asp-controller="Blog" asp-action="Index" class="btn btn-secondary px-4">
+                                <i class="bi bi-arrow-left me-2"></i>Geri Dön
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    <p class="mb-0">Yazı bulunamadı.</p>
+                </div>
+            }
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-lg mb-4" style="border: none;">
+                <div class="card-header text-white p-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-tags me-2"></i>Kategoriler
+                    </h5>
+                </div>
+                <div class="card-body p-3">
+                    @if (Model.Categories != null && Model.Categories.Any())
+                    {
+                        <div class="row g-3">
+                            @foreach (var category in Model.Categories)
+                            {
+                                <div class="col-12">
+                                    <a asp-controller="Blog" asp-action="Category" asp-route-categoryId="@category.Id" class="text-decoration-none">
+                                        <div class="card border-0 shadow-sm category-card" style="overflow: hidden; transition: all 0.3s ease;">
+                                            <div class="row g-0">
+                                                <div class="col-4">
+                                                    @if (!string.IsNullOrEmpty(category.ImageUrl))
+                                                    {
+                                                        <img src="@category.ImageUrl" class="img-fluid w-100 h-100" style="object-fit: cover; min-height: 80px;" alt="@category.Name">
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 80px;">
+                                                            <i class="bi bi-folder text-white" style="font-size: 2rem;"></i>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                <div class="col-8">
+                                                    <div class="card-body p-3">
+                                                        <h6 class="card-title mb-1 fw-bold" style="color: #1f2937;">@category.Name</h6>
+                                                        @if (!string.IsNullOrEmpty(category.Description))
+                                                        {
+                                                            <p class="card-text mb-0" style="font-size: 0.85rem; color: #6b7280; line-height: 1.4;">
+                                                                @(category.Description.Length > 50 ? category.Description.Substring(0, 50) + "..." : category.Description)
+                                                            </p>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

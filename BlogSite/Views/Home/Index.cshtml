@@ -1,0 +1,126 @@
+﻿@model BlogSite.Models.BlogViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="hero-section text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                    BlogSite'e Hoş Geldiniz
+                </h1>
+                <p class="lead mb-4" style="font-size: 1.25rem; opacity: 0.95;">
+                    Teknoloji, yazılım ve yaşam hakkında güncel içerikler keşfedin.
+                </p>
+                <a asp-controller="Blog" asp-action="Index" class="btn btn-light btn-lg mt-3 px-5 py-3 fw-bold" style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="bi bi-arrow-right-circle me-2"></i>Blog Yazılarını Keşfet
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <h2 class="mb-4 fw-bold" style="color: #1f2937;">
+                <i class="bi bi-clock-history me-2" style="color: #6366f1;"></i>Son Yazılar
+            </h2>
+            @if (Model.Posts != null && Model.Posts.Any())
+            {
+                @foreach (var post in Model.Posts)
+                {
+                    <div class="card mb-4">
+                        @if (!string.IsNullOrEmpty(post.ImageUrl))
+                        {
+                            <img src="@post.ImageUrl" class="card-img-top" alt="@post.Title" style="height: 300px; object-fit: cover;">
+                        }
+                        <div class="card-body">
+                            <h3 class="card-title fw-bold">
+                                <a asp-controller="Blog" asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none" style="color: #1f2937;">
+                                    @post.Title
+                                </a>
+                            </h3>
+                            <p class="card-text" style="color: #6b7280; line-height: 1.8;">@(post.Content.Length > 150 ? post.Content.Substring(0, 150) + "..." : post.Content)</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted d-flex align-items-center gap-3">
+                                    <span><i class="bi bi-person-fill me-1"></i>@post.Author</span>
+                                    <span><i class="bi bi-calendar3 me-1"></i>@post.CreatedDate.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("tr-TR"))</span>
+                                </small>
+                                <a asp-controller="Blog" asp-action="Details" asp-route-id="@post.Id" class="btn btn-primary btn-sm px-4">
+                                    <i class="bi bi-arrow-right me-1"></i>Devamını Oku
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">Henüz yazı bulunmamaktadır.</p>
+            }
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-lg mb-4" style="border: none;">
+                <div class="card-header text-white p-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-tags me-2"></i>Kategoriler
+                    </h5>
+                </div>
+                <div class="card-body p-3">
+                    @if (Model.Categories != null && Model.Categories.Any())
+                    {
+                        <div class="row g-3">
+                            @foreach (var category in Model.Categories)
+                            {
+                                <div class="col-12">
+                                    <a asp-controller="Blog" asp-action="Category" asp-route-categoryId="@category.Id" class="text-decoration-none">
+                                        <div class="card border-0 shadow-sm category-card" style="overflow: hidden; transition: all 0.3s ease;">
+                                            <div class="row g-0">
+                                                <div class="col-4">
+                                                    @if (!string.IsNullOrEmpty(category.ImageUrl))
+                                                    {
+                                                        <img src="@category.ImageUrl" class="img-fluid w-100 h-100" style="object-fit: cover; min-height: 80px;" alt="@category.Name">
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 80px;">
+                                                            <i class="bi bi-folder text-white" style="font-size: 2rem;"></i>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                <div class="col-8">
+                                                    <div class="card-body p-3">
+                                                        <h6 class="card-title mb-1 fw-bold" style="color: #1f2937;">@category.Name</h6>
+                                                        @if (!string.IsNullOrEmpty(category.Description))
+                                                        {
+                                                            <p class="card-text mb-0" style="font-size: 0.85rem; color: #6b7280; line-height: 1.4;">
+                                                                @(category.Description.Length > 50 ? category.Description.Substring(0, 50) + "..." : category.Description)
+                                                            </p>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="card shadow-lg" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border: none;">
+                <div class="card-body text-white text-center p-4">
+                    <h5 class="card-title fw-bold mb-3">
+                        <i class="bi bi-pencil-square me-2"></i>Yeni Yazı Ekle
+                    </h5>
+                    <p class="card-text mb-4">Kendi yazınızı paylaşmak ister misiniz?</p>
+                    <a asp-controller="Blog" asp-action="Create" class="btn btn-light btn-lg px-4 fw-bold" style="border-radius: 12px;">
+                        <i class="bi bi-plus-circle me-2"></i>Yazı Ekle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,175 @@
+@model BlogSite.Models.BlogViewModel
+@{
+    ViewData["Title"] = "Arama Sonuçları";
+    var searchTerm = ViewBag.SearchTerm as string ?? "";
+    var resultCount = ViewBag.ResultCount as int? ?? 0;
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="mb-4">
+                <h1 class="fw-bold mb-3" style="color: #1f2937;">
+                    <i class="bi bi-search me-2" style="color: #6366f1;"></i>Arama Sonuçları
+                </h1>
+                @if (!string.IsNullOrWhiteSpace(searchTerm))
+                {
+                    <div class="alert alert-info d-flex align-items-center" style="border-left: 4px solid #6366f1;">
+                        <i class="bi bi-info-circle me-2" style="font-size: 1.2rem;"></i>
+                        <div>
+                            <strong>"@searchTerm"</strong> için <strong>@resultCount</strong> sonuç bulundu
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                @if (Model.Posts != null && Model.Posts.Any())
+                {
+                    @foreach (var post in Model.Posts)
+                    {
+                        <div class="card mb-4">
+                            @if (!string.IsNullOrEmpty(post.ImageUrl))
+                            {
+                                <img src="@post.ImageUrl" class="card-img-top" alt="@post.Title" style="height: 300px; object-fit: cover;">
+                            }
+                            <div class="card-body">
+                                <div class="mb-2">
+                                    <span class="badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 0.5rem 1rem;">
+                                        <i class="bi bi-tag me-1"></i>@(post.Category?.Name ?? "Kategori Yok")
+                                    </span>
+                                </div>
+                                <h2 class="card-title fw-bold">
+                                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none" style="color: #1f2937;">
+                                        @post.Title
+                                    </a>
+                                </h2>
+                                <p class="card-text" style="color: #6b7280; line-height: 1.8;">
+                                    @{
+                                        var content = post.Content;
+                                        var searchLower = searchTerm.ToLowerInvariant();
+                                        var contentLower = content.ToLowerInvariant();
+                                        
+                                        if (contentLower.Contains(searchLower))
+                                        {
+                                            var index = contentLower.IndexOf(searchLower);
+                                            var start = Math.Max(0, index - 100);
+                                            var length = Math.Min(content.Length - start, 300);
+                                            content = "..." + content.Substring(start, length) + "...";
+                                        }
+                                        else if (content.Length > 200)
+                                        {
+                                            content = content.Substring(0, 200) + "...";
+                                        }
+                                    }
+                                    @content
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <small class="text-muted d-flex align-items-center gap-3">
+                                        <span><i class="bi bi-person-fill me-1"></i>@post.Author</span>
+                                        <span><i class="bi bi-calendar3 me-1"></i>@post.CreatedDate.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("tr-TR"))</span>
+                                    </small>
+                                    <a asp-controller="Blog" asp-action="Details" asp-route-id="@post.Id" class="btn btn-primary px-4">
+                                        <i class="bi bi-arrow-right me-1"></i>Devamını Oku
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="card shadow-lg" style="border: none;">
+                        <div class="card-body text-center p-5">
+                            <i class="bi bi-search" style="font-size: 4rem; color: #9ca3af;"></i>
+                            <h3 class="mt-3 mb-3" style="color: #1f2937;">Sonuç Bulunamadı</h3>
+                            <p class="text-muted mb-4">
+                                "<strong>@searchTerm</strong>" için herhangi bir sonuç bulunamadı.
+                            </p>
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a asp-controller="Blog" asp-action="Index" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left me-2"></i>Tüm Yazıları Gör
+                                </a>
+                                <a asp-controller="Blog" asp-action="Search" class="btn btn-primary">
+                                    <i class="bi bi-search me-2"></i>Yeni Arama Yap
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="card shadow-lg" style="border: none;">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-search" style="font-size: 4rem; color: #6366f1;"></i>
+                        <h3 class="mt-3 mb-3" style="color: #1f2937;">Arama Yapın</h3>
+                        <p class="text-muted mb-4">
+                            Arama yapmak için üstteki arama kutusunu kullanın.
+                        </p>
+                        <form asp-controller="Blog" asp-action="Search" method="get" class="d-flex justify-content-center">
+                            <div class="input-group" style="max-width: 400px;">
+                                <input type="text" name="q" class="form-control form-control-lg" placeholder="Ara..." required>
+                                <button class="btn btn-primary btn-lg" type="submit">
+                                    <i class="bi bi-search"></i> Ara
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-lg mb-4" style="border: none;">
+                <div class="card-header text-white p-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-tags me-2"></i>Kategoriler
+                    </h5>
+                </div>
+                <div class="card-body p-3">
+                    @if (Model.Categories != null && Model.Categories.Any())
+                    {
+                        <div class="row g-3">
+                            @foreach (var category in Model.Categories)
+                            {
+                                <div class="col-12">
+                                    <a asp-controller="Blog" asp-action="Category" asp-route-categoryId="@category.Id" class="text-decoration-none">
+                                        <div class="card border-0 shadow-sm category-card" style="overflow: hidden; transition: all 0.3s ease;">
+                                            <div class="row g-0">
+                                                <div class="col-4">
+                                                    @if (!string.IsNullOrEmpty(category.ImageUrl))
+                                                    {
+                                                        <img src="@category.ImageUrl" class="img-fluid w-100 h-100" style="object-fit: cover; min-height: 80px;" alt="@category.Name">
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 80px;">
+                                                            <i class="bi bi-folder text-white" style="font-size: 2rem;"></i>
+                                                        </div>
+                                                    }
+                                                </div>
+                                                <div class="col-8">
+                                                    <div class="card-body p-3">
+                                                        <h6 class="card-title mb-1 fw-bold" style="color: #1f2937;">@category.Name</h6>
+                                                        @if (!string.IsNullOrEmpty(category.Description))
+                                                        {
+                                                            <p class="card-text mb-0" style="font-size: 0.85rem; color: #6b7280; line-height: 1.4;">
+                                                                @(category.Description.Length > 50 ? category.Description.Substring(0, 50) + "..." : category.Description)
+                                                            </p>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

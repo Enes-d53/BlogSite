@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+            <span style="font-size: 1.5rem;">✨</span> BlogSite
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-house-door"></i> Ana Sayfa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Blog" asp-action="Index">
+                        <i class="bi bi-journal-text"></i> Blog
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="About" asp-action="Index">
+                        <i class="bi bi-info-circle"></i> Hakkımızda
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Contact" asp-action="Index">
+                        <i class="bi bi-envelope"></i> İletişim
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav d-flex align-items-center">
+                <li class="nav-item me-3">
+                    <form asp-controller="Blog" asp-action="Search" method="get" class="d-flex">
+                        <div class="input-group" style="min-width: 250px;">
+                            <input type="text" name="q" class="form-control" placeholder="Ara..." aria-label="Ara" value="@ViewBag.SearchTerm">
+                            <button class="btn btn-outline-light" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-primary text-white ms-2 px-4" asp-controller="Blog" asp-action="Create">
+                        <i class="bi bi-plus-circle"></i> Yeni Yazı Ekle
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+

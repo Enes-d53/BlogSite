@@ -1,0 +1,74 @@
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg" style="border: none;">
+                <div class="card-header text-white p-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px 16px 0 0;">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-envelope me-2"></i>İletişim
+                    </h3>
+                </div>
+                <div class="card-body p-5">
+                    @if (ViewBag.Success != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @ViewBag.Success
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>İletişim Bilgileri</h5>
+                            <p>
+                                <strong>E-posta:</strong> info@blogsite.com<br>
+                                <strong>Telefon:</strong> +90 (555) 123 45 67<br>
+                                <strong>Adres:</strong> İstanbul, Türkiye
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Çalışma Saatleri</h5>
+                            <p>
+                                <strong>Pazartesi - Cuma:</strong> 09:00 - 18:00<br>
+                                <strong>Cumartesi:</strong> 10:00 - 16:00<br>
+                                <strong>Pazar:</strong> Kapalı
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mb-3">Bize Mesaj Gönderin</h5>
+                    <form method="post" asp-action="Index">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Adınız Soyadınız</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-posta Adresiniz</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Mesajınız</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-5">
+                            <i class="bi bi-send me-2"></i>Gönder
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
